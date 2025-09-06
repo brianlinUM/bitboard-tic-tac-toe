@@ -5,6 +5,7 @@
 class Board {
     // bit position offset for player two board bits
     static const int playerTwoOffset = 9;
+    static const std::uint32_t boardBitmask = 0b111111111;
 
     public:
         // player 1 always starts. (so turn bit is 0)
@@ -29,6 +30,14 @@ class Board {
             return(Board(bitboard | bitMask));
         }
 
+        std::uint32_t getPlayerBitboard(const bool isPlayerTwo) const {
+            std::uint32_t bitboardToCheck = bitboard;
+            if (isPlayerTwo) {
+                bitboardToCheck = bitboardToCheck >> playerTwoOffset; 
+            }
+            return(bitboardToCheck & boardBitmask);
+        }
+
     private:
         /*
         bitboard format:
@@ -50,6 +59,7 @@ class Board {
 int main() {
     Board board;
     board.printBoard();
-    Board board2 = board.makeMove(0, true);
+    Board board2 = board.makeMove(1, true);
     board2.printBoard();
+    std::cout << board2.getPlayerBitboard(true) << '\n';
 }
