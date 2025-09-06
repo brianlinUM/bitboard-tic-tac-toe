@@ -29,7 +29,7 @@ class Board {
             PLAYER_2_NEXT = 1
         };
 
-        void printBoard() const {
+        void printBoard(bool verbose = false) const {
             for (int i=0; i < row_len; i++) {
                 for (int j=0; j < col_len; j++) {
                     if (j == 0) {
@@ -51,6 +51,10 @@ class Board {
                 std::cout << '\n';
             }
             std::cout << '\n';
+            if (verbose) {
+                std::cout << "next player val: " << getNextTurnPlayer() << "\n";
+                std::cout << "end state val: " << getEndState() << "\n";
+            }
         }
 
         // this function is NOT responsible for checking legality of move.
@@ -127,9 +131,9 @@ class Board {
 
 
 int main() {
-    Board board(0b001000000000000000000);
+    Board board(0b000000000000000000000);
     std::cout << board.getNextTurnPlayer() << '\n';
     Board board2 = board.toggleNextTurnPlayer();
     std::cout << board2.getNextTurnPlayer() << '\n';
-    board2.printBoard();
+    board2.printBoard(true);
 }
