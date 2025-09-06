@@ -140,7 +140,7 @@ class Board {
             return(bitboardToCheck & boardBitmask);
         }
 
-        bool checkPlayerBoardWin(std::uint32_t playerBoard) const{
+        static bool checkPlayerBoardWin(std::uint32_t playerBoard) {
             for(std::uint32_t bitmask: winstateMasks) {
                 if ((playerBoard & bitmask) == bitmask) return(true);
             }
