@@ -3,6 +3,11 @@
 #include <cassert>
 #include <vector>
 
+// The Board class provides methods to return board state,
+// manipulate the board, and to generate possible moves for a player.
+// However, it is not responsible for checking the consistency
+// or validity of the board state, which is delegated to the
+// game engine.
 class Board {
     // bit position offset for player two board bits
     static const int playerBoardLen = 9;
