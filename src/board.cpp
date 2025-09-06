@@ -39,6 +39,7 @@ class Board {
             std::cout << '\n';
         }
 
+        // this function is NOT responsible for checking legality of move.
         Board makeMove(const unsigned int position, const bool isPlayerTwo) const {
             assert(position < 9);
 
@@ -50,6 +51,14 @@ class Board {
             }
 
             return(Board(bitboard | bitMask));
+        }
+
+        bool checkValid() const {
+            const std::uint32_t p1Board = getPlayerBitboard(false);
+            const std::uint32_t p2Board = getPlayerBitboard(true);
+
+            if ((p1Board & p2Board) > 0) return(false);
+            return(true);
         }
 
         std::uint32_t getPlayerBitboard(const bool isPlayerTwo) const {
@@ -79,9 +88,9 @@ class Board {
 
 
 int main() {
-    Board board;
+    Board board(0b101);
     board.printBoard();
-    Board board2 = board.makeMove(1, true);
+    Board board2 = board.makeMove(2, true);
     board2.printBoard();
-    std::cout << board2.getPlayerBitboard(true) << '\n';
+    std::cout << board2.checkValid() << '\n';
 }
