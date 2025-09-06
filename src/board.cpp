@@ -24,6 +24,11 @@ class Board {
             DRAW = 0b11
         };
 
+        enum NextTurnPlayer : std::uint32_t {
+            PLAYER_1_NEXT = 0,
+            PLAYER_2_NEXT = 1
+        };
+
         void printBoard() const {
             for (int i=0; i < row_len; i++) {
                 for (int j=0; j < col_len; j++) {
@@ -70,6 +75,17 @@ class Board {
             return(true);
         }
 
+        NextTurnPlayer getNextTurnPlayer() const {
+            const std::uint32_t bitmask = 0b1;
+            std::uint32_t playerTurnBits = (bitboard >> playerTurnBitOffset) & bitmask;
+            return(static_cast<NextTurnPlayer>(playerTurnBits));
+        }
+
+        Board toggleNextTurnPlayer() const {
+            Board new_board = Board(bitboard ^ (0b1 << playerTurnBitOffset));
+            return(new_board);
+        }
+
         EndState getEndState() const {
             const std::uint32_t bitmask = 0b11;
             std::uint32_t endStateBits = (bitboard >> endStateBitOffset) & bitmask;
@@ -111,23 +127,9 @@ class Board {
 
 
 int main() {
-    Board board(0b100000000000000000000);
-    board.printBoard();
-    switch(board.getEndState()) {
-        case Board::EndState::ONGOING:
-            std::cout << "ongoing\n";
-            break;
-        case Board::EndState::PLAYER1_WIN:
-            std::cout << "p1\n";
-            break;
-        case Board::EndState::PLAYER2_WIN:
-            std::cout << "p2\n";
-            break;
-        case Board::EndState::DRAW:
-            std::cout << "draw\n";
-            break;
-        default:
-            std::cout << "error\n";
-            break;
-    }
+    Board board(0b001000000000000000000);
+    std::cout << board.getNextTurnPlayer() << '\n';
+    Board board2 = board.toggleNextTurnPlayer();
+    std::cout << board2.getNextTurnPlayer() << '\n';
+    board2.printBoard();
 }
