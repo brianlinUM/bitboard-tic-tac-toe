@@ -1,6 +1,7 @@
 #include <cstdint>
 #include <iostream>
 #include <cassert>
+#include <vector>
 
 class Board {
     // bit position offset for player two board bits
@@ -132,6 +133,20 @@ class Board {
             }
         }
 
+        std::vector<unsigned int> getPossibleMoves(bool isPlayerTwo) {
+            std::uint32_t playerBoard = getPlayerBitboard(isPlayerTwo);
+            std::vector<unsigned int> possibleNextMoves;
+
+            for (unsigned int i=0; i < playerBoardLen; i++) {
+                std::uint32_t bitmask = 0b1 << i;
+                if ((playerBoard & bitmask) == 0) {
+                    possibleNextMoves.push_back(i);
+                }
+            }
+
+            return(possibleNextMoves);
+        }
+
     private:
         /*
         bitboard format:
@@ -166,6 +181,9 @@ class Board {
 
 
 int main() {
-    Board board(0b000000000111111111000);
-    std::cout << board.getBoardEndState() << '\n';
+    Board board(0b001111111000110100);
+    std::vector<unsigned int> moves = board.getPossibleMoves(false);
+    for (unsigned int i: moves)
+        std::cout << i << ' ';
+    std::cout << '\n';
 }
