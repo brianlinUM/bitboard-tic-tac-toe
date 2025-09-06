@@ -61,14 +61,6 @@ class Board {
             return(true);
         }
 
-        std::uint32_t getPlayerBitboard(const bool isPlayerTwo) const {
-            std::uint32_t bitboardToCheck = bitboard;
-            if (isPlayerTwo) {
-                bitboardToCheck = bitboardToCheck >> playerBoardLen; 
-            }
-            return(bitboardToCheck & boardBitmask);
-        }
-
     private:
         /*
         bitboard format:
@@ -84,6 +76,14 @@ class Board {
         */
         // make immutable
         const std::uint32_t bitboard;
+
+        std::uint32_t getPlayerBitboard(const bool isPlayerTwo) const {
+            std::uint32_t bitboardToCheck = bitboard;
+            if (isPlayerTwo) {
+                bitboardToCheck = bitboardToCheck >> playerBoardLen; 
+            }
+            return(bitboardToCheck & boardBitmask);
+        }
 };
 
 
