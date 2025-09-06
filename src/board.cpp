@@ -5,6 +5,8 @@
 class Board {
     // bit position offset for player two board bits
     static const int playerBoardLen = 9;
+    static const int row_len = 3;
+    static const int col_len = 3;
     static const std::uint32_t boardBitmask = 0b111111111;
 
     public:
@@ -14,7 +16,27 @@ class Board {
         Board(const std::uint32_t boardValue): bitboard(boardValue) {}
 
         void printBoard() const {
-            std::cout << bitboard << '\n';
+            for (int i=0; i < row_len; i++) {
+                for (int j=0; j < col_len; j++) {
+                    if (j == 0) {
+                        std::cout << "| ";
+                    }
+                    const int total_offset = i * col_len + j;
+                    assert(total_offset < playerBoardLen);
+                    std::uint32_t bitmask = 1 << total_offset;
+                    char piece;
+                    if ((bitboard & bitmask) > 0) {
+                        piece = '1';
+                    } else if ((bitboard & (bitmask << playerBoardLen)) > 0) {
+                        piece = '2';
+                    } else {
+                        piece = '0';
+                    }
+                    std::cout << piece << " | ";
+                }
+                std::cout << '\n';
+            }
+            std::cout << '\n';
         }
 
         Board makeMove(const unsigned int position, const bool isPlayerTwo) const {
