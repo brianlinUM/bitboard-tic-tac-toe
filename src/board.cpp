@@ -7,7 +7,6 @@ class Board {
     static const int playerBoardLen = 9;
     static const int row_len = 3;
     static const int col_len = 3;
-    static const std::uint32_t boardBitmask = 0b111111111;
     static const int playerTurnBitOffset = 18;
     static const int endStateBitOffset = 19;
 
@@ -121,6 +120,8 @@ class Board {
         const std::uint32_t bitboard;
 
         std::uint32_t getPlayerBitboard(const bool isPlayerTwo) const {
+            const std::uint32_t boardBitmask = 0b111111111;
+            
             std::uint32_t bitboardToCheck = bitboard;
             if (isPlayerTwo) {
                 bitboardToCheck = bitboardToCheck >> playerBoardLen; 
