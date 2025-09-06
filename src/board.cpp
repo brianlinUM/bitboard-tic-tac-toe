@@ -1,8 +1,11 @@
 #include <cstdint>
 #include <iostream>
-
+#include <cassert>
 
 class Board {
+    // bit position offset for player two board bits
+    static const int playerTwoOffset = 9;
+
     public:
         // player 1 always starts. (so turn bit is 0)
         Board(): bitboard(0){}
@@ -11,6 +14,19 @@ class Board {
         
         void printBoard() const {
             std::cout << bitboard << '\n';
+        }
+
+        Board makeMove(const unsigned int position, const bool isPlayerTwo) const {
+            assert(position < 9);
+
+            std::uint32_t bitMask = 1;
+            bitMask = bitMask << position;
+
+            if (isPlayerTwo) {
+                bitMask = bitMask << playerTwoOffset;
+            }
+
+            return(Board(bitboard | bitMask));
         }
 
     private:
@@ -32,6 +48,8 @@ class Board {
 
 
 int main() {
-    const Board board;
+    Board board;
     board.printBoard();
+    Board board2 = board.makeMove(0, true);
+    board2.printBoard();
 }
