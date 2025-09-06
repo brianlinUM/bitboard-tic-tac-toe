@@ -4,7 +4,7 @@
 
 class Board {
     // bit position offset for player two board bits
-    static const int playerTwoOffset = 9;
+    static const int playerBoardLen = 9;
     static const std::uint32_t boardBitmask = 0b111111111;
 
     public:
@@ -12,7 +12,7 @@ class Board {
         Board(): bitboard(0){}
         Board(const Board& otherBoard): bitboard(otherBoard.bitboard) {}
         Board(const std::uint32_t boardValue): bitboard(boardValue) {}
-        
+
         void printBoard() const {
             std::cout << bitboard << '\n';
         }
@@ -24,7 +24,7 @@ class Board {
             bitMask = bitMask << position;
 
             if (isPlayerTwo) {
-                bitMask = bitMask << playerTwoOffset;
+                bitMask = bitMask << playerBoardLen;
             }
 
             return(Board(bitboard | bitMask));
@@ -33,7 +33,7 @@ class Board {
         std::uint32_t getPlayerBitboard(const bool isPlayerTwo) const {
             std::uint32_t bitboardToCheck = bitboard;
             if (isPlayerTwo) {
-                bitboardToCheck = bitboardToCheck >> playerTwoOffset; 
+                bitboardToCheck = bitboardToCheck >> playerBoardLen; 
             }
             return(bitboardToCheck & boardBitmask);
         }
