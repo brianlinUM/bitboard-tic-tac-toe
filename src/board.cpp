@@ -9,6 +9,17 @@ class Board {
     static const int col_len = 3;
     static const int playerTurnBitOffset = 18;
     static const int endStateBitOffset = 19;
+    // for a single player board
+    static constexpr std::uint32_t winstateMasks[8] = {
+        0b000000111,
+        0b000111000,
+        0b111000000,
+        0b001001001,
+        0b010010010,
+        0b100100100,
+        0b100010001,
+        0b001010100
+    };
 
     public:
         // player 1 always starts. (so turn bit is 0)
@@ -127,6 +138,13 @@ class Board {
                 bitboardToCheck = bitboardToCheck >> playerBoardLen; 
             }
             return(bitboardToCheck & boardBitmask);
+        }
+
+        bool checkPlayerBoardWin(std::uint32_t playerBoard) const{
+            for(std::uint32_t bitmask: winstateMasks) {
+                if ((playerBoard & bitmask) == bitmask) return(true);
+            }
+            return(false);
         }
 };
 
