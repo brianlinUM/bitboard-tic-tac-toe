@@ -20,6 +20,7 @@ class Board {
         0b100010001,
         0b001010100
     };
+    static const std::uint32_t playerBoardBitmask = 0b111111111;
 
     public:
         // player 1 always starts. (so turn bit is 0)
@@ -63,7 +64,7 @@ class Board {
             std::cout << '\n';
             if (verbose) {
                 std::cout << "next player val: " << getNextTurnPlayer() << "\n";
-                std::cout << "end state val: " << getEndState() << "\n";
+                std::cout << "end state val: " << getFlaggedEndState() << "\n";
             }
         }
 
@@ -100,18 +101,35 @@ class Board {
             return(new_board);
         }
 
-        EndState getEndState() const {
+        // get the end state based on the value of the end state bits.
+        EndState getFlaggedEndState() const {
             const std::uint32_t bitmask = 0b11;
             std::uint32_t endStateBits = (bitboard >> endStateBitOffset) & bitmask;
             return(static_cast<EndState>(endStateBits));
         }
 
         Board setEndState(const EndState state) const {
-            EndState cur_state = getEndState();
+            EndState cur_state = getFlaggedEndState();
             // can only set an end state if was ongoing.
             assert(cur_state == EndState::ONGOING);
             Board new_board = Board(bitboard | (state << endStateBitOffset));
             return(new_board);
+        }
+
+        // get the end state based on the state of the board.
+        // does not consider invalid states.
+        EndState getBoardEndState() const {
+            const std::uint32_t p1Board = getPlayerBitboard(false);
+            const std::uint32_t p2Board = getPlayerBitboard(true);
+            if ((p1Board | p2Board) == playerBoardBitmask) {
+                return(EndState::DRAW);
+            } else if (checkPlayerBoardWin(p1Board)) {
+                return(EndState::PLAYER1_WIN);
+            } else if (checkPlayerBoardWin(p2Board)) {
+                return(EndState::PLAYER2_WIN);
+            } else {
+                return(EndState::ONGOING);
+            }
         }
 
     private:
@@ -131,13 +149,11 @@ class Board {
         const std::uint32_t bitboard;
 
         std::uint32_t getPlayerBitboard(const bool isPlayerTwo) const {
-            const std::uint32_t boardBitmask = 0b111111111;
-            
             std::uint32_t bitboardToCheck = bitboard;
             if (isPlayerTwo) {
                 bitboardToCheck = bitboardToCheck >> playerBoardLen; 
             }
-            return(bitboardToCheck & boardBitmask);
+            return(bitboardToCheck & playerBoardBitmask);
         }
 
         static bool checkPlayerBoardWin(std::uint32_t playerBoard) {
@@ -150,9 +166,6 @@ class Board {
 
 
 int main() {
-    Board board(0b000000000000000000000);
-    std::cout << board.getNextTurnPlayer() << '\n';
-    Board board2 = board.toggleNextTurnPlayer();
-    std::cout << board2.getNextTurnPlayer() << '\n';
-    board2.printBoard(true);
+    Board board(0b000000000111111111000);
+    std::cout << board.getBoardEndState() << '\n';
 }
