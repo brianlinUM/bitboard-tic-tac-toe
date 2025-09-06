@@ -83,14 +83,6 @@ class Board {
             return(Board(bitboard | bitMask));
         }
 
-        bool checkValid() const {
-            const std::uint32_t p1Board = getPlayerBitboard(false);
-            const std::uint32_t p2Board = getPlayerBitboard(true);
-
-            if ((p1Board & p2Board) > 0) return(false);
-            return(true);
-        }
-
         NextTurnPlayer getNextTurnPlayer() const {
             const std::uint32_t bitmask = 0b1;
             std::uint32_t playerTurnBits = (bitboard >> playerTurnBitOffset) & bitmask;
