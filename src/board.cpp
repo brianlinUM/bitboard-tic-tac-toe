@@ -76,6 +76,14 @@ class Board {
             return(static_cast<EndState>(endStateBits));
         }
 
+        Board setEndState(const EndState state) const {
+            EndState cur_state = getEndState();
+            // can only set an end state if was ongoing.
+            assert(cur_state == EndState::ONGOING);
+            Board new_board = Board(bitboard | (state << endStateBitOffset));
+            return(new_board);
+        }
+
     private:
         /*
         bitboard format:
