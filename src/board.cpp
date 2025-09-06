@@ -49,7 +49,7 @@ class Board {
         }
 
         // this function is NOT responsible for checking legality of move.
-        Board makeMove(const unsigned int position, const bool isPlayerTwo) const {
+        Board setPiece(const unsigned int position, const bool isPlayerTwo) const {
             assert(position < 9);
 
             std::uint32_t bitMask = 1;
