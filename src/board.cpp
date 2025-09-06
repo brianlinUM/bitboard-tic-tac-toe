@@ -8,12 +8,21 @@ class Board {
     static const int row_len = 3;
     static const int col_len = 3;
     static const std::uint32_t boardBitmask = 0b111111111;
+    static const int playerTurnBitOffset = 18;
+    static const int endStateBitOffset = 19;
 
     public:
         // player 1 always starts. (so turn bit is 0)
         Board(): bitboard(0){}
         Board(const Board& otherBoard): bitboard(otherBoard.bitboard) {}
         Board(const std::uint32_t boardValue): bitboard(boardValue) {}
+
+        enum EndState : std::uint32_t {
+            ONGOING = 0b00,
+            PLAYER1_WIN = 0b01,
+            PLAYER2_WIN = 0b10,
+            DRAW = 0b11
+        };
 
         void printBoard() const {
             for (int i=0; i < row_len; i++) {
@@ -61,6 +70,12 @@ class Board {
             return(true);
         }
 
+        EndState getEndState() const {
+            const std::uint32_t bitmask = 0b11;
+            std::uint32_t endStateBits = (bitboard >> endStateBitOffset) & bitmask;
+            return(static_cast<EndState>(endStateBits));
+        }
+
     private:
         /*
         bitboard format:
@@ -88,9 +103,23 @@ class Board {
 
 
 int main() {
-    Board board(0b101);
+    Board board(0b100000000000000000000);
     board.printBoard();
-    Board board2 = board.makeMove(2, true);
-    board2.printBoard();
-    std::cout << board2.checkValid() << '\n';
+    switch(board.getEndState()) {
+        case Board::EndState::ONGOING:
+            std::cout << "ongoing\n";
+            break;
+        case Board::EndState::PLAYER1_WIN:
+            std::cout << "p1\n";
+            break;
+        case Board::EndState::PLAYER2_WIN:
+            std::cout << "p2\n";
+            break;
+        case Board::EndState::DRAW:
+            std::cout << "draw\n";
+            break;
+        default:
+            std::cout << "error\n";
+            break;
+    }
 }
